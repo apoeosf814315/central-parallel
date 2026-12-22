@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المركزي × الموازي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white;padding:20px}
+header{text-align:center;padding:25px 0}
+h1{font-size:27px;color:#56d6b0;margin:0}
+header p{color:#aab7c7}
+.card{background:#1d2a3d;padding:22px;border-radius:18px;margin:18px 0;border:1px solid #35445b}
+.card h2{font-size:19px;margin-top:0}
+.price{font-size:34px;font-weight:bold;margin:18px 0;color:#55dfb5}
+.sub{color:#b3c0cf;font-size:14px}
+input{width:100%;padding:14px;border:0;border-radius:10px;margin:8px 0;font-size:17px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#56d6b0;color:#102033;font-weight:bold;font-size:17px;margin-top:10px}
+footer{text-align:center;color:#8b9bad;margin-top:30px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>المركزي × الموازي</h1>
+<p>أسعار صرف الدولار في سوريا</p>
+</header>
+
+<div class="card">
+<h2>🏦 السعر الرسمي - المصرف المركزي</h2>
+<div class="price" id="official">—</div>
+<div class="sub">ليرة سورية لكل دولار</div>
+</div>
+
+<div class="card">
+<h2>💵 سعر السوق الموازي</h2>
+<div class="price" id="parallel">—</div>
+<div class="sub">ليرة سورية لكل دولار</div>
+</div>
+
+<div class="card">
+<h2>حاسبة تحويل الدولار</h2>
+<input id="amount" type="number" placeholder="أدخل المبلغ بالدولار">
+<button onclick="calculate()">احسب بالليرة السورية</button>
+<p id="result"></p>
+</div>
+
+<footer>
+المركزي × الموازي<br>
+يرجى التأكد من الأسعار قبل إجراء أي عملية صرف.
+</footer>
+
+<script>
+function calculate(){
+let amount=Number(document.getElementById('amount').value);
+let price=Number(document.getElementById('parallel').textContent.replace(/,/g,''));
+if(!amount || !price){
+document.getElementById('result').textContent='أدخل مبلغاً وتأكد من إدخال سعر السوق.';
+return;
+}
+document.getElementById('result').textContent=
+'القيمة: '+(amount*price).toLocaleString('en-US')+' ليرة سورية';
+}
+</script>
+</body>
+</html>
