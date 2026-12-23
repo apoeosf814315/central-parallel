@@ -5,310 +5,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>المركزي × الموازي</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;padding:16px;
+font-family:Arial,sans-serif;
+background:#101827;color:white;
 }
-
-body {
-  margin: 0;
-  padding: 18px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
+.container{max-width:520px;margin:auto}
+header{text-align:center;padding:22px 0}
+header h1{color:#56d6b0;font-size:28px}
+header p,.note{color:#aab7c7}
+.card{
+background:#1d2a3d;
+padding:20px;border-radius:16px;
+margin-bottom:16px;
+box-shadow:0 5px 15px #0004;
 }
-
-.container {
-  max-width: 500px;
-  margin: auto;
+.card h2{font-size:19px;margin-top:0}
+.price{
+font-size:29px;font-weight:bold;
+color:#56d6b0;margin:12px 0;
 }
-
-header {
-  text-align: center;
-  padding: 25px 0;
+.parallel{color:#ffc45c}
+.small{font-size:13px;color:#aab7c7}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{
+padding:10px 5px;text-align:center;
+border-bottom:1px solid #ffffff18;
+font-size:14px;
 }
-
-header h1 {
-  color: #56d6b0;
-  font-size: 28px;
+th{color:#aab7c7}
+input,select{
+width:100%;padding:13px;margin:9px 0;
+border-radius:9px;border:0;font-size:16px;
 }
-
-header p, .note {
-  color: #aab7c7;
+button{
+width:100%;padding:14px;border:0;
+border-radius:10px;background:#56d6b0;
+color:#102030;font-size:16px;
+font-weight:bold;cursor:pointer;
 }
-
-.card {
-  background: #1d2a3d;
-  padding: 22px;
-  border-radius: 16px;
-  margin-bottom: 18px;
-  box-shadow: 0 5px 15px #0004;
+button:disabled{opacity:.6}
+.result{
+font-size:19px;color:#56d6b0;
+text-align:center;line-height:2;
+margin-top:14px;
 }
-
-.card h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
-
-.price {
-  font-size: 32px;
-  font-weight: bold;
-  color: #56d6b0;
-  margin: 15px 0;
-}
-
-.parallel {
-  color: #ffc45c;
-}
-
-.note {
-  font-size: 13px;
-}
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border-radius: 9px;
-  border: 0;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 10px;
-  background: #56d6b0;
-  color: #102030;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-.result {
-  color: #56d6b0;
-  font-size: 21px;
-  font-weight: bold;
-  text-align: center;
-  margin-top: 18px;
-}
-
-footer {
-  text-align: center;
-  color: #aab7c7;
-  font-size: 13px;
-  padding: 20px 0;
-}
+.status{text-align:center;font-size:13px;color:#aab7c7}
+footer{text-align:center;color:#aab7c7;
+font-size:12px;padding:20px}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
 <h1>المركزي × الموازي</h1>
 <p>أسعار صرف الدولار في سوريا</p>
+<div class="status" id="status">جاري تحميل الأسعار...</div>
 </header>
 
 <div class="card">
-<h2>المصرف المركزي</h2>
-<div class="price" id="official">غير متوفر</div>
-<p class="note">ليرة سورية لكل دولار</p>
+<h2>🏦 المصرف المركزي</h2>
+<div class="small">السعر الرسمي للدولار</div>
+
+<div class="price" id="officialNew">--</div>
+<div class="small">بالليرة السورية الجديدة</div>
+
+<div class="price" id="officialOld">--</div>
+<div class="small">بالليرة السورية القديمة</div>
+
+<table>
+<tr><th>النوع</th><th>شراء</th><th>مبيع</th><th>وسطي</th></tr>
+<tr>
+<td>جديدة</td>
+<td id="ob">--</td>
+<td id="os">--</td>
+<td id="oa">--</td>
+</tr>
+<tr>
+<td>قديمة</td>
+<td id="obOld">--</td>
+<td id="osOld">--</td>
+<td id="oaOld">--</td>
+</tr>
+</table>
 </div>
 
 <div class="card">
-<h2>السوق الموازي</h2>
-<div class="price parallel" id="parallel">غير متوفر</div>
-<p class="note">ليرة سورية لكل دولار</p>
+<h2>📈 السوق الموازي</h2>
+<div class="small">السعر المرجعي للسوق</div>
+
+<div class="price parallel" id="marketNew">--</div>
+<div class="small">بالليرة السورية الجديدة</div>
+
+<div class="price parallel" id="marketOld">--</div>
+<div class="small">بالليرة السورية القديمة</div>
+
+<table>
+<tr><th>النوع</th><th>شراء</th><th>مبيع</th><th>وسطي</th></tr>
+<tr>
+<td>جديدة</td>
+<td id="mb">--</td>
+<td id="ms">--</td>
+<td id="ma">--</td>
+</tr>
+<tr>
+<td>قديمة</td>
+<td id="mbOld">--</td>
+<td id="msOld">--</td>
+<td id="maOld">--</td>
+</tr>
+</table>
 </div>
 
 <div class="card">
-<h2>حاسبة تحويل الدولار</h2>
+<h2>🧮 حاسبة الدولار</h2>
 
-<input id="amount" type="number"
+<input id="amount" type="number" min="0"
 placeholder="أدخل المبلغ بالدولار">
 
-<select id="rate">
+<select id="rateType">
 <option value="official">السعر الرسمي</option>
-<option value="parallel">السوق الموازي</option>
+<option value="market">السوق الموازي</option>
 </select>
 
-<button onclick="calculate()">احسب بالليرة السورية</button>
+<button onclick="calculate()">احسب قيمة الدولار</button>
 
 <div class="result" id="result"></div>
 </div>
 
 <div class="card">
-<h2>تحديث الأسعار يدوياً</h2>
-
-<input id="officialInput" type="number"
-placeholder="السعر الرسمي">
-
-<input id="parallelInput" type="number"
-placeholder="سعر السوق الموازي">
-
-<button onclick="updatePrices()">تحديث الأسعار</button>
-
-<p class="note" id="updated">لم يتم تحديث الأسعار بعد</p>
+<h2>معلومات التحديث</h2>
+<p class="note" id="updated">بانتظار البيانات...</p>
+<button onclick="loadPrices()">تحديث الأسعار الآن</button>
+<p class="small">يتم التحديث تلقائياً كل 5 دقائق.</p>
 </div>
 
 <footer>
 المركزي × الموازي
 <br><br>
-يرجى التأكد من الأسعار قبل إجراء أي عملية صرف
+العملة الجديدة = 100 من العملة القديمة
+<br><br>
+مصدر البيانات:
+<a href="https://jihat.org/prices/usd"
+target="_blank" style="color:#56d6b0">
+جهات سورية - Jihat.org
+</a>
+<br><br>
+السعر الموازي مرجعي وغير رسمي وقد يختلف حسب المدينة.
 </footer>
 
 </div>
 
 <script>
-
 let officialPrice = 0;
-let parallelPrice = 0;
+let marketPrice = 0;
 
-async function loadPrices() {
-  const status = document.getElementById("updated");
+const format = n =>
+Number(n).toLocaleString("en-US",{
+maximumFractionDigits:2
+});
 
-  try {
-    status.textContent = "جاري تحديث الأسعار...";
-
-    const response = await fetch(
-      "https://jihat.org/api/v1/prices/usd",
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("تعذر جلب الأسعار");
-    }
-
-    const result = await response.json();
-    const data = result.data;
-
-    if (
-      !data ||
-      !Number(data.official?.avg) ||
-      !Number(data.black_market?.avg)
-    ) {
-      throw new Error("بيانات الأسعار غير مكتملة");
-    }
-
-    officialPrice = Number(data.official.avg);
-    parallelPrice = Number(data.black_market.avg);
-
-    document.getElementById("official").textContent =
-      officialPrice.toLocaleString("en-US");
-
-    document.getElementById("parallel").textContent =
-      parallelPrice.toLocaleString("en-US");
-
-    status.textContent =
-      "آخر تحديث: " +
-      new Date(data.updated_at).toLocaleString("ar-SY") +
-      " | المصدر: جهات سورية";
-
-  } catch (error) {
-    status.textContent =
-      "تعذر تحديث الأسعار. سنحاول مجدداً.";
-
-    if (!officialPrice || !parallelPrice) {
-      document.getElementById("official").textContent =
-        "غير متوفر";
-
-      document.getElementById("parallel").textContent =
-        "غير متوفر";
-    }
-  }
+function setValue(id,value){
+document.getElementById(id).textContent =
+format(value);
 }
 
-function calculate() {
-  const amount = Number(
-    document.getElementById("amount").value
-  );
+function displayPrices(d){
 
-  const selected = document.getElementById("rate").value;
+const o=d.official;
+const m=d.black_market;
 
-  const price = selected === "official"
-    ? officialPrice
-    : parallelPrice;
+officialPrice=Number(o.avg);
+marketPrice=Number(m.avg);
 
-  if (amount <= 0 || price <= 0) {
-    alert("انتظر تحديث الأسعار وأدخل المبلغ");
-    return;
-  }
+setValue("officialNew",o.avg);
+setValue("officialOld",o.avg*100);
 
-  document.getElementById("result").textContent =
-    (amount * price).toLocaleString("en-US") +
-    " ليرة سورية";
+setValue("marketNew",m.avg);
+setValue("marketOld",m.avg*100);
+
+setValue("ob",o.buy);
+setValue("os",o.sell);
+setValue("oa",o.avg);
+
+setValue("obOld",o.buy*100);
+setValue("osOld",o.sell*100);
+setValue("oaOld",o.avg*100);
+
+setValue("mb",m.buy);
+setValue("ms",m.sell);
+setValue("ma",m.avg);
+
+setValue("mbOld",m.buy*100);
+setValue("msOld",m.sell*100);
+setValue("maOld",m.avg*100);
+
+document.getElementById("updated").textContent =
+"آخر تحديث: " +
+new Date(d.updated_at).toLocaleString("ar-SY");
+
+}
+
+async function loadPrices(){
+
+const status=document.getElementById("status");
+status.textContent="جاري تحديث الأسعار...";
+
+try{
+
+const response=await fetch(
+"https://jihat.org/api/v1/prices/usd",
+{cache:"no-store"}
+);
+
+if(!response.ok) throw new Error("API error");
+
+const result=await response.json();
+const d=result.data;
+
+if(
+!d ||
+!d.official ||
+!d.black_market ||
+!Number(d.official.avg) ||
+!Number(d.black_market.avg)
+){
+throw new Error("بيانات غير مكتملة");
+}
+
+displayPrices(d);
+
+localStorage.setItem(
+"currencyPrices",
+JSON.stringify(d)
+);
+
+status.textContent="تم تحديث الأسعار بنجاح ✓";
+
+}catch(error){
+
+const saved=localStorage.getItem("currencyPrices");
+
+if(saved){
+try{
+displayPrices(JSON.parse(saved));
+status.textContent="تعذر الاتصال - عرض آخر أسعار محفوظة";
+}catch(e){
+status.textContent="تعذر تحميل الأسعار";
+}
+}else{
+status.textContent="تعذر الاتصال بمصدر الأسعار";
+}
+
+}
+
+}
+
+function calculate(){
+
+const amount=Number(
+document.getElementById("amount").value
+);
+
+const type=document.getElementById("rateType").value;
+
+const price=type==="official"
+?officialPrice:marketPrice;
+
+if(amount<=0 || price<=0){
+alert("يرجى إدخال المبلغ وانتظار تحميل الأسعار");
+return;
+}
+
+const total=amount*price;
+
+document.getElementById("result").innerHTML=
+"بالليرة الجديدة: "+format(total)+
+"<br>بالليرة القديمة: "+format(total*100);
+
 }
 
 loadPrices();
-setInterval(loadPrices, 5 * 60 * 1000);
-</script>
-</body>
-</html>
 
-let parallelPrice = 0;
-
-function updatePrices() {
-
-  const official = Number(
-    document.getElementById("officialInput").value
-  );
-
-  const parallel = Number(
-    document.getElementById("parallelInput").value
-  );
-
-  if (official <= 0 || parallel <= 0) {
-    alert("يرجى إدخال السعرين بشكل صحيح");
-    return;
-  }
-
-  officialPrice = official;
-  parallelPrice = parallel;
-
-  document.getElementById("official").textContent =
-    official.toLocaleString("en-US");
-
-  document.getElementById("parallel").textContent =
-    parallel.toLocaleString("en-US");
-
-  document.getElementById("updated").textContent =
-    "آخر تحديث: " + new Date().toLocaleString("ar-SY");
-
-  document.getElementById("result").textContent = "";
-
-}
-
-function calculate() {
-
-  const amount = Number(
-    document.getElementById("amount").value
-  );
-
-  const selected = document.getElementById("rate").value;
-
-  const price = selected === "official"
-    ? officialPrice
-    : parallelPrice;
-
-  if (amount <= 0 || price <= 0) {
-    alert("أدخل المبلغ والسعر أولاً");
-    return;
-  }
-
-  const total = amount * price;
-
-  document.getElementById("result").textContent =
-    total.toLocaleString("en-US") + " ليرة سورية";
-
-}
+setInterval(loadPrices,300000);
 
 </script>
-
 </body>
 </html>
