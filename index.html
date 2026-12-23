@@ -6,97 +6,226 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المركزي × الموازي</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
- padding:18px;
+* {
+  box-sizing: border-box;
 }
-header{text-align:center;padding:25px 0}
-header h1{color:#56d6b0;font-size:27px}
-header p{color:#aab7c7}
-.container{max-width:500px;margin:auto}
-.card{
- background:#1d2a3d;
- padding:22px;
- border-radius:16px;
- margin-bottom:18px;
- box-shadow:0 5px 15px #0004;
+
+body {
+  margin: 0;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
 }
-.card h2{font-size:19px;margin-top:0}
-.price{font-size:34px;font-weight:bold;color:#56d6b0}
-.note{color:#aab7c7;font-size:13px}
-input{
- width:100%;
- padding:13px;
- margin:9px 0;
- border-radius:9px;
- border:0;
- font-size:17px;
+
+.container {
+  max-width: 500px;
+  margin: auto;
 }
-button{
- width:100%;
- padding:14px;
- border:0;
- border-radius:10px;
- background:#56d6b0;
- color:#102030;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
+
+header {
+  text-align: center;
+  padding: 25px 0;
 }
-footer{text-align:center;color:#aab7c7;font-size:12px;padding:20px}
+
+header h1 {
+  color: #56d6b0;
+  font-size: 28px;
+}
+
+header p, .note {
+  color: #aab7c7;
+}
+
+.card {
+  background: #1d2a3d;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 15px #0004;
+}
+
+.card h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: bold;
+  color: #56d6b0;
+  margin: 15px 0;
+}
+
+.parallel {
+  color: #ffc45c;
+}
+
+.note {
+  font-size: 13px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+  border: 0;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #56d6b0;
+  color: #102030;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.result {
+  color: #56d6b0;
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  color: #aab7c7;
+  font-size: 13px;
+  padding: 20px 0;
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <header>
 <h1>المركزي × الموازي</h1>
 <p>أسعار صرف الدولار في سوريا</p>
 </header>
 
 <div class="card">
-<h2>🏦 السعر الرسمي - المصرف المركزي</h2>
+<h2>المصرف المركزي</h2>
 <div class="price" id="official">غير متوفر</div>
 <p class="note">ليرة سورية لكل دولار</p>
 </div>
 
 <div class="card">
-<h2>💵 سعر السوق الموازي</h2>
-<div class="price" id="parallel">غير متوفر</div>
+<h2>السوق الموازي</h2>
+<div class="price parallel" id="parallel">غير متوفر</div>
 <p class="note">ليرة سورية لكل دولار</p>
 </div>
 
 <div class="card">
-<h2>🧮 حاسبة تحويل الدولار</h2>
-<input id="amount" type="number" placeholder="أدخل المبلغ بالدولار">
-<input id="rate" type="number" placeholder="أدخل سعر الصرف">
+<h2>حاسبة تحويل الدولار</h2>
+
+<input id="amount" type="number"
+placeholder="أدخل المبلغ بالدولار">
+
+<select id="rate">
+<option value="official">السعر الرسمي</option>
+<option value="parallel">السوق الموازي</option>
+</select>
+
 <button onclick="calculate()">احسب بالليرة السورية</button>
-<p id="result"></p>
+
+<div class="result" id="result"></div>
+</div>
+
+<div class="card">
+<h2>تحديث الأسعار يدوياً</h2>
+
+<input id="officialInput" type="number"
+placeholder="السعر الرسمي">
+
+<input id="parallelInput" type="number"
+placeholder="سعر السوق الموازي">
+
+<button onclick="updatePrices()">تحديث الأسعار</button>
+
+<p class="note" id="updated">لم يتم تحديث الأسعار بعد</p>
 </div>
 
 <footer>
 المركزي × الموازي
 <br><br>
-يرجى التأكد من الأسعار قبل إجراء أي عملية صرف.
+يرجى التأكد من الأسعار قبل إجراء أي عملية صرف
 </footer>
+
 </div>
 
 <script>
-function calculate(){
- const amount=Number(document.getElementById('amount').value);
- const price=Number(document.getElementById('rate').value);
- if(!amount || !price || amount<0 || price<0){
- document.getElementById('result').textContent='يرجى إدخال مبلغ وسعر صحيحين';
- return;
- }
- document.getElementById('result').textContent=
- 'القيمة بالليرة السورية: '+
- (amount*price).toLocaleString('en-US')+' ل.س';
+
+let officialPrice = 0;
+let parallelPrice = 0;
+
+function updatePrices() {
+
+  const official = Number(
+    document.getElementById("officialInput").value
+  );
+
+  const parallel = Number(
+    document.getElementById("parallelInput").value
+  );
+
+  if (official <= 0 || parallel <= 0) {
+    alert("يرجى إدخال السعرين بشكل صحيح");
+    return;
+  }
+
+  officialPrice = official;
+  parallelPrice = parallel;
+
+  document.getElementById("official").textContent =
+    official.toLocaleString("en-US");
+
+  document.getElementById("parallel").textContent =
+    parallel.toLocaleString("en-US");
+
+  document.getElementById("updated").textContent =
+    "آخر تحديث: " + new Date().toLocaleString("ar-SY");
+
+  document.getElementById("result").textContent = "";
+
 }
+
+function calculate() {
+
+  const amount = Number(
+    document.getElementById("amount").value
+  );
+
+  const selected = document.getElementById("rate").value;
+
+  const price = selected === "official"
+    ? officialPrice
+    : parallelPrice;
+
+  if (amount <= 0 || price <= 0) {
+    alert("أدخل المبلغ والسعر أولاً");
+    return;
+  }
+
+  const total = amount * price;
+
+  document.getElementById("result").textContent =
+    total.toLocaleString("en-US") + " ليرة سورية";
+
+}
+
 </script>
+
 </body>
 </html>
