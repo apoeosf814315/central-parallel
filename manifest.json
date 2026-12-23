@@ -1,14 +1,17 @@
 
 {
+  "id": "/central-parallel/",
   "name": "المركزي × الموازي",
   "short_name": "المركزي",
-  "description": "أسعار الدولار الرسمي والسوق الموازي في سوريا",
-  "start_url": "./",
-  "scope": "./",
+  "description": "تطبيق أسعار الدولار الرسمي والسوق الموازي في سوريا حسب المحافظات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/central-parallel/",
+  "scope": "/central-parallel/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#101827",
   "theme_color": "#101827",
-  "orientation": "portrait",
   "icons": [
     {
       "src": "./icon.svg",
