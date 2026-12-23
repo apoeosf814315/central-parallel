@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#101827"/>
+  <circle cx="256" cy="256" r="190" fill="#172b45" stroke="#d4af37" stroke-width="12"/>
+  <path d="M145 290 L215 220 L270 265 L365 150" fill="none" stroke="#25d69a" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M315 150 H365 V200" fill="none" stroke="#25d69a" stroke-width="24" stroke-linecap="round"/>
+  <text x="256" y="365" font-size="65" font-weight="bold" text-anchor="middle" fill="#ffffff">ل.س</text>
+</svg>
