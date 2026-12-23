@@ -170,6 +170,89 @@ placeholder="سعر السوق الموازي">
 let officialPrice = 0;
 let parallelPrice = 0;
 
+async function loadPrices() {
+  const status = document.getElementById("updated");
+
+  try {
+    status.textContent = "جاري تحديث الأسعار...";
+
+    const response = await fetch(
+      "https://jihat.org/api/v1/prices/usd",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("تعذر جلب الأسعار");
+    }
+
+    const result = await response.json();
+    const data = result.data;
+
+    if (
+      !data ||
+      !Number(data.official?.avg) ||
+      !Number(data.black_market?.avg)
+    ) {
+      throw new Error("بيانات الأسعار غير مكتملة");
+    }
+
+    officialPrice = Number(data.official.avg);
+    parallelPrice = Number(data.black_market.avg);
+
+    document.getElementById("official").textContent =
+      officialPrice.toLocaleString("en-US");
+
+    document.getElementById("parallel").textContent =
+      parallelPrice.toLocaleString("en-US");
+
+    status.textContent =
+      "آخر تحديث: " +
+      new Date(data.updated_at).toLocaleString("ar-SY") +
+      " | المصدر: جهات سورية";
+
+  } catch (error) {
+    status.textContent =
+      "تعذر تحديث الأسعار. سنحاول مجدداً.";
+
+    if (!officialPrice || !parallelPrice) {
+      document.getElementById("official").textContent =
+        "غير متوفر";
+
+      document.getElementById("parallel").textContent =
+        "غير متوفر";
+    }
+  }
+}
+
+function calculate() {
+  const amount = Number(
+    document.getElementById("amount").value
+  );
+
+  const selected = document.getElementById("rate").value;
+
+  const price = selected === "official"
+    ? officialPrice
+    : parallelPrice;
+
+  if (amount <= 0 || price <= 0) {
+    alert("انتظر تحديث الأسعار وأدخل المبلغ");
+    return;
+  }
+
+  document.getElementById("result").textContent =
+    (amount * price).toLocaleString("en-US") +
+    " ليرة سورية";
+}
+
+loadPrices();
+setInterval(loadPrices, 5 * 60 * 1000);
+</script>
+</body>
+</html>
+
+let parallelPrice = 0;
+
 function updatePrices() {
 
   const official = Number(
